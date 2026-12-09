@@ -1,0 +1,55 @@
+NAVARRETE EVENTS — COMO COMPARAR LAS ENTRADAS 3D
+=================================================
+index.html    Tunel 3D: vuelas entre fotos y palabras (rapido).
+index_1.html  Esfera de recuerdos: globo 3D de fotos que giras. Toca una foto o ENTRAR para sumergirte.
+index_2.html  Particulas: miles de luces arman el logo, huyen de tu cursor y explotan al entrar.
+index_3.html  Muro de azulejos: un muro 3D que voltea y cambia de foto con el cursor/dedo; se rompe al entrar.
+index_4.html  Telon de terciopelo: desliza (o toca) y las cortinas se abren con confeti, revelando el sitio en vivo.
+index_5.html  Cristal empanado: pasa el dedo/cursor para limpiar el vidrio y descubrir la celebracion detras.
+index_6.html  Invitacion sellada: toca el sello de cera, el sobre se abre, la tarjeta sube y se abre al sitio.
+
+* Cada entrada se muestra una vez por sesion. Para verla otra vez agrega ?intro (ej. index_5.html?intro)
+  o cierra y abre el navegador.
+* Para quedarte con una: renombrala a index.html.
+* Todas funcionan con mouse y con el dedo, tienen boton "Entrar al sitio" para saltarla y respetan
+  "reducir movimiento" (si el visitante lo tiene activado, no se muestra).
+
+
+==========================================================================
+NUEVAS ENTRADAS CINEMATOGRÁFICAS (con sonido) — index_7 … index_11
+==========================================================================
+Se reproducen solas (sin botón), duran 6–14 s, se pueden saltar con "Entrar al sitio" o Esc,
+y solo se muestran una vez por sesión (agrega ?intro a la URL para verlas de nuevo).
+SONIDO: el navegador solo permite audio después del primer toque/clic, por eso aparece
+"toca para activar el sonido". El botón de bocina (arriba a la izquierda) silencia/activa.
+Todo el sonido se sintetiza en código (js/intro-audio.js), no hay archivos de audio.
+
+ index_7.html  · Chandelier Drop      — pantalla negra, haz de luz, el candelabro de cristal desciende girando,
+                                        la cámara atraviesa los cristales y un destello abre el sitio.
+ index_8.html  · Rewind to Reality    — 2 s de celebración real → rebobinado de cinta (glitch, líneas, sonido)
+                                        → se encoge a una chispa dorada → florece en la página minimalista.
+ index_9.html  · Midnight Eclipse     — cortinas de terciopelo con física, línea de horizonte dorada, mesa
+                                        larga a la luz de las velas bajo estrellas, "Catch… The… Essence."
+ index_10.html · Macro Lens           — cuatro macros (terciopelo, cristal, pétalos, luz) con cambio de foco,
+                                        y la cámara se aleja hasta revelar el evento terminado.
+ index_11.html · Champagne Reveal     — (idea propia) champaña dorada llena la pantalla, las burbujas abren
+                                        ventanas al sitio, el corcho salta con confeti.
+
+Archivos: css/cinema.css, js/intro-audio.js, js/intro-core.js, js/intro-chandelier|rewind|eclipse|macro|champagne.js,
+          img/macro/m1-m4.jpg, video/celebration-peak(.mp4|-rev.mp4), img/reveal/celebration-peak-poster.jpg
+Para elegir una como entrada oficial: copia su contenido sobre index.html (o renómbrala).
+
+ index_12.html · MAISON (la más sobria) — sin sonido y sin interacción: marco de líneas finas, el nombre se asienta
+                 en serif espaciada, una línea vertical se dibuja y abre el hero real (misma foto que el hero, sin corte).
+                 Archivos: css/luxe.css, js/intro-luxe.js. Para usarla como oficial: copia index_12.html sobre index.html.
+
+==========================================================================
+v9 — ESTILO "LUXE" EN TODO EL SITIO
+==========================================================================
+- index.html ahora usa la intro 12 (Maison) y la home nueva: hero con script "Catch the essence", menú 3x2 con líneas finas,
+  collage de fotos con marco blanco y cinta, "Hagámoslo juntos" con 3 servicios (marco desfasado), nota de papel de Gaby
+  con polaroid y clip, y las secciones de reseñas / antes-después / journal / contacto en el mismo papel crema.
+- La entrada 3D anterior (túnel) quedó en index-tunel-3d.html.  index_1 … index_11 siguen para comparar intros.
+- css/luxe-site.css es el sistema de diseño (se carga al final en la home y en todas las páginas internas).
+- TEXTO A REVISAR: la "Nota de Gaby" (js/i18n.js, claves lx.note.*) es un borrador mío; edítalo con la voz real de Gaby.
+- Tipografías (Cormorant Garamond y Mrs Saint Delafield) se cargan de Google Fonts, igual que las anteriores.
