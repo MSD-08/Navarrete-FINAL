@@ -1,0 +1,185 @@
+/* ==========================================================================
+   NAVARRETE EVENTS — ALTERNATIVE ENTRANCES (index_1 · index_2 · index_3)
+   1 · Esfera de recuerdos (draggable 3D photo sphere, dive in)
+   2 · Partículas (particles assemble the logo, react to cursor, burst open)
+   3 · Muro de azulejos (tile wall flips between photos, shatters open)
+   ========================================================================== */
+#intro3d { display: none; }
+html.has-intro, html.has-intro body { overflow: hidden; height: 100%; }
+html.has-intro #intro3d {
+  display: block; position: fixed; inset: 0; z-index: 300; overflow: hidden; color: #f4efe4; background: #0a0807; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+#intro3d.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.i-brand { position: absolute; top: 1.6rem; left: var(--edge, 24px); height: 24px; z-index: 10; opacity: .92; pointer-events: none; }
+.i-brand img { height: 100%; width: auto; }
+.i-skip { position: absolute; top: 1.4rem; right: var(--edge, 24px); z-index: 12; background: none; border: 0; color: #f4efe4; font: 500 .62rem var(--ed-sans, sans-serif);
+  letter-spacing: .28em; text-transform: uppercase; padding: .6rem 0; border-bottom: 1px solid rgba(244,239,228,.5); transition: color .3s, border-color .3s; }
+.i-skip:hover { color: #e3cfa3; border-color: #e3cfa3; }
+.i-tag { position: absolute; left: var(--edge, 24px); bottom: 1.3rem; z-index: 10; font: 500 .52rem var(--ed-sans, sans-serif); letter-spacing: .26em; text-transform: uppercase; color: rgba(244,239,228,.4); pointer-events: none; }
+.i-cta { position: absolute; left: 0; right: 0; bottom: clamp(2.2rem, 7vh, 4.5rem); z-index: 11; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; pointer-events: none; }
+.i-hint { font: 500 .6rem var(--ed-sans, sans-serif); letter-spacing: .34em; text-transform: uppercase; color: rgba(244,239,228,.8); text-align: center; padding: 0 1rem; transition: opacity .6s; }
+.i-enter { pointer-events: auto; background: rgba(10,8,7,.35); border: 1px solid rgba(244,239,228,.85); color: #f4efe4; padding: 1.05rem 2.8rem; font: 500 .68rem var(--ed-sans, sans-serif);
+  letter-spacing: .34em; text-transform: uppercase; border-radius: 0; transition: background .4s, color .4s, opacity .8s, transform .8s; opacity: 0; transform: translateY(14px); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#intro3d.is-ready .i-enter { opacity: 1; transform: none; }
+.i-enter:hover { background: #f4efe4; color: #15110d; }
+
+/* ---------------------------------------------------------------- 1 · SPHERE */
+html.has-intro #intro3d.sp { background: radial-gradient(70% 70% at 50% 46%, #2a2016 0%, #120e0b 55%, #060504 100%); }
+#intro3d.sp::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .9;
+  background-image: radial-gradient(1px 1px at 12% 22%, #f4efe4aa, transparent), radial-gradient(1px 1px at 78% 14%, #f4efe4aa, transparent), radial-gradient(1.5px 1.5px at 88% 70%, #e3cfa3aa, transparent),
+  radial-gradient(1px 1px at 22% 82%, #f4efe4aa, transparent), radial-gradient(1px 1px at 52% 8%, #f4efe4aa, transparent), radial-gradient(1.5px 1.5px at 6% 58%, #e3cfa3aa, transparent), radial-gradient(1px 1px at 66% 90%, #f4efe4aa, transparent), radial-gradient(1px 1px at 94% 38%, #f4efe4aa, transparent); }
+.sp-title { position: absolute; top: clamp(4.4rem, 11vh, 6.2rem); left: 0; right: 0; text-align: center; z-index: 9; pointer-events: none; padding: 0 1rem; }
+.sp-title p { margin: 0; font: italic 300 clamp(1.5rem, 3.6vw, 3rem)/1.15 var(--ed-serif, Georgia, serif); color: #f4efe4; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
+.sp-title span { display: block; margin-bottom: .8rem; font: 500 .6rem var(--ed-sans, sans-serif); letter-spacing: .4em; text-transform: uppercase; color: #e3cfa3; }
+.sp-scene { position: absolute; inset: 0; perspective: 1150px; display: grid; place-items: center; cursor: grab; padding-top: 7vh; }
+.sp-scene:active { cursor: grabbing; }
+.sp-world { position: relative; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.sp-core { position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(circle, rgba(227,207,163,.18), rgba(227,207,163,0) 62%); }
+.sp-tile { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sp-in { display: block; width: 100%; height: 100%; overflow: hidden; background: #1a1511; transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .6s; box-shadow: 0 0 0 1px rgba(244,239,228,.1), 0 14px 30px -8px rgba(0,0,0,.7); }
+.sp-in img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+@media (hover: hover) { .sp-tile:hover .sp-in { transform: translateZ(46px) scale(1.18); box-shadow: 0 0 0 1px #e3cfa3, 0 30px 50px -10px rgba(0,0,0,.8); } }
+
+/* ---------------------------------------------------------------- 2 · PARTICLES */
+html.has-intro #intro3d.pt { background: radial-gradient(80% 70% at 50% 46%, #1e1426 0%, #0d0a10 55%, #050406 100%); }
+.pt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; transition: opacity .8s ease; }
+.pt-sub { position: absolute; left: 0; right: 0; top: 63%; z-index: 9; text-align: center; font: 500 .66rem var(--ed-sans, sans-serif); letter-spacing: .5em; text-transform: uppercase; color: #e3cfa3; opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+#intro3d.is-formed .pt-sub { opacity: .9; }
+#intro3d.pt .i-enter { opacity: 0; }
+#intro3d.pt.is-formed .i-enter { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- 3 · TILE WALL */
+html.has-intro #intro3d.tl { background: #090706; }
+.tl-stage { position: absolute; inset: 0; perspective: 1400px; overflow: hidden; }
+.tl-wall { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tl-tile { position: absolute; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.45,.05,.2,1); will-change: transform; }
+.tl-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #0d0b09; }
+.tl-face.b { transform: rotateY(180deg); }
+.tl-slice { position: absolute; background-size: cover; background-position: center; }
+.tl-face::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.35); }
+.tl-tile.fly { transition: transform 1.5s cubic-bezier(.5,0,.9,.4), opacity 1.2s ease; opacity: 0; }
+.tl-shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(60% 55% at 50% 50%, rgba(6,5,4,.62), rgba(6,5,4,.1) 70%, transparent), linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.5)); }
+.tl-center { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; pointer-events: none; opacity: 0; transition: opacity 1.4s ease .3s; padding: 0 1rem; }
+#intro3d.is-formed .tl-center { opacity: 1; }
+.tl-center img { width: min(64vw, 520px); height: auto; filter: drop-shadow(0 10px 40px rgba(0,0,0,.7)); }
+.tl-center p { margin: 0; font: 500 .66rem var(--ed-sans, sans-serif); letter-spacing: .5em; text-transform: uppercase; color: #f4efe4; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+#intro3d.tl .i-enter { opacity: 0; }
+#intro3d.tl.is-formed .i-enter { opacity: 1; transform: none; }
+
+html.fly-done .ed-hero-inner { animation: heroIn 2s cubic-bezier(.16,1,.3,1) both; }
+@media (max-width: 760px) { .i-enter { padding: .95rem 2.2rem; } .sp-title p { font-size: clamp(1.3rem, 6vw, 1.9rem); } .pt-sub { letter-spacing: .32em; font-size: .56rem; } }
+
+/* ==========================================================================
+   4 · CURTAIN — velvet theatre curtains part to reveal the live site
+   ========================================================================== */
+html.has-intro #intro3d.ct { background: transparent; }
+.ct-back { position: absolute; inset: 0; background: #0a0807; transition: none; }
+.ct-beam { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(60% 90% at 50% -10%, rgba(255,232,180,.34), rgba(255,232,180,.08) 45%, transparent 70%); }
+.ct-panel { position: absolute; top: 0; bottom: 0; width: 52vw; z-index: 3; will-change: transform; overflow: hidden; backface-visibility: hidden;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 24%, transparent 68%, rgba(0,0,0,.65) 100%),
+    repeating-linear-gradient(90deg, #120e0a 0, #251c14 2.2%, #4b3a27 4.4%, #2a2017 6.6%, #0f0b08 8.8%);
+}
+.ct-panel.l { left: 0; transform-origin: 0 50%; box-shadow: inset -5px 0 0 #b99a5b, 14px 0 40px rgba(0,0,0,.6); }
+.ct-panel.r { right: 0; transform-origin: 100% 50%; box-shadow: inset 5px 0 0 #b99a5b, -14px 0 40px rgba(0,0,0,.6); }
+.ct-valance { position: absolute; top: 0; left: 0; right: 0; height: 10vh; min-height: 62px; z-index: 6; pointer-events: none;
+  background: linear-gradient(#1c150f, #0e0a07); border-bottom: 2px solid #b99a5b; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.ct-valance::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px;
+  background: radial-gradient(circle at 50% 0, #0e0a07 0 15px, transparent 16px) repeat-x; background-size: 52px 26px; filter: drop-shadow(0 4px 0 #b99a5b); }
+.ct-center { position: absolute; left: 50%; top: 52%; z-index: 7; transform: translate(-50%, -50%); width: min(86vw, 520px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.3rem; }
+.ct-center img { width: min(58vw, 400px); height: auto; filter: drop-shadow(0 8px 30px rgba(0,0,0,.7)); }
+.ct-center .k { font: 500 .62rem var(--ed-sans, sans-serif); letter-spacing: .5em; text-transform: uppercase; color: #e3cfa3; }
+.ct-arrows { display: flex; align-items: center; gap: 1.2rem; color: #e3cfa3; font: 300 1.6rem var(--ed-serif, serif); animation: ctPulse 2.2s ease-in-out infinite; }
+.ct-arrows span { font: 500 .58rem var(--ed-sans, sans-serif); letter-spacing: .3em; text-transform: uppercase; color: rgba(244,239,228,.85); }
+@keyframes ctPulse { 0%, 100% { opacity: .5; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.03); } }
+#intro3d.ct .i-cta { position: static; pointer-events: none; }
+#intro3d.ct .i-enter { opacity: 1; transform: none; pointer-events: auto; background: rgba(10,8,7,.55); }
+.ct-conf { position: absolute; top: 0; left: var(--x); z-index: 8; width: var(--s); height: calc(var(--s) * 1.8); background: var(--c); opacity: .95; pointer-events: none;
+  animation: ctFall var(--d) cubic-bezier(.3,.1,.5,1) var(--dl) forwards; }
+@keyframes ctFall { from { transform: translate3d(0, -12vh, 0) rotate(0); } to { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--r)); } }
+
+/* ==========================================================================
+   5 · FOGGED GLASS — wipe it clear with your finger
+   ========================================================================== */
+html.has-intro #intro3d.gl { background: #0a0807; }
+.gl-scene { position: absolute; inset: 0; overflow: hidden; }
+.gl-slide { position: absolute; inset: -4%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.8s ease; animation: glKen 14s ease-in-out infinite alternate; }
+.gl-slide.on { opacity: 1; }
+@keyframes glKen { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.13) translate(-1.5%, -1%); } }
+.gl-fog { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; touch-action: none; cursor: none; transition: opacity 1.1s ease; }
+.gl-cursor { position: absolute; left: 0; top: 0; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; z-index: 9; pointer-events: none; border: 1px solid rgba(31,28,24,.55); opacity: 0; transition: opacity .3s; background: rgba(255,255,255,.12); }
+.gl-cursor.on { opacity: 1; }
+.gl-welcome { position: absolute; left: 0; right: 0; top: 40%; z-index: 5; text-align: center; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; padding: 0 1rem; transform: translateY(-50%); }
+.gl-welcome img { width: min(60vw, 440px); height: auto; filter: drop-shadow(0 8px 36px rgba(0,0,0,.65)); display: block; margin: 0 auto 1.1rem; }
+.gl-welcome p { margin: 0; font: italic 300 clamp(1.4rem, 3.4vw, 2.6rem) var(--ed-serif, Georgia, serif); color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+#intro3d.gl.is-clear .gl-welcome { opacity: 1; }
+#intro3d.gl .i-brand, #intro3d.gl .i-skip { color: #1f1c18; }
+#intro3d.gl .i-brand img { filter: invert(1) brightness(.25); }
+#intro3d.gl .i-skip { color: #1f1c18; border-color: rgba(31,28,24,.5); }
+#intro3d.gl.is-clear .i-brand img { filter: none; } #intro3d.gl.is-clear .i-skip { color: #f4efe4; border-color: rgba(244,239,228,.6); }
+#intro3d.gl .i-hint { color: #f4efe4; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+#intro3d.gl .i-enter { opacity: 0; pointer-events: none; }
+#intro3d.gl.is-clear .i-enter { opacity: 1; transform: none; pointer-events: auto; }
+#intro3d.gl.entering .gl-scene { transform: scale(1.22); transition: transform 1.8s cubic-bezier(.5,0,.9,.4); }
+
+/* ==========================================================================
+   6 · SEALED INVITATION — break the wax seal, the card rises, the site opens
+   ========================================================================== */
+html.has-intro #intro3d.iv { background: radial-gradient(90% 80% at 50% 38%, #fcf9f3 0%, #efe8dc 62%, #e2d8c5 100%); color: #1f1c18; }
+#intro3d.iv .i-brand img { filter: invert(1) brightness(.25); }
+#intro3d.iv .i-skip { color: #1f1c18; border-color: rgba(31,28,24,.5); } #intro3d.iv .i-skip:hover { color: #8d7a58; border-color: #8d7a58; }
+#intro3d.iv .i-tag { color: rgba(31,28,24,.4); } #intro3d.iv .i-hint { color: #6f675b; }
+.iv-dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.iv-dust i { position: absolute; bottom: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, #e3cfa3, #b99a5b 70%); opacity: 0; animation: ivRise var(--d) linear var(--dl) infinite; }
+@keyframes ivRise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 12% { opacity: .75; } 100% { transform: translate3d(var(--dx), -105vh, 0); opacity: 0; } }
+.iv-scene { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1600px; }
+.iv-env { --w: min(82vw, 640px); position: relative; width: var(--w); height: calc(var(--w) * .68); transform-style: preserve-3d; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .35s ease-out; margin-top: 6vh; }
+.iv-float { animation: ivFloat 6s ease-in-out infinite alternate; transform-style: preserve-3d; width: 100%; height: 100%; position: relative; }
+@keyframes ivFloat { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+.iv-env .iv-back { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #ead9b8 0 7px, #e3d0aa 7px 14px); box-shadow: 0 44px 80px -30px rgba(70,50,20,.55), 0 0 0 1px rgba(255,255,255,.5) inset; transition: opacity .8s, transform 1.1s; }
+.iv-env .iv-card { position: absolute; left: 6%; right: 6%; top: 5%; height: 90%; background: #fffdf9; box-shadow: 0 6px 22px rgba(70,50,20,.18); outline: 1px solid #e8dcc2; outline-offset: -9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .55rem; padding: 6% 4%; transform: translateZ(8px); transition: transform 1.3s cubic-bezier(.16,1,.3,1); }
+.iv-card img { width: 38%; height: auto; filter: invert(1) brightness(.25); }
+.iv-card .k { font: 500 .52rem var(--ed-sans, sans-serif); letter-spacing: .4em; text-transform: uppercase; color: #8d7a58; }
+.iv-card h2 { margin: 0; font: 300 clamp(1.05rem, 3.4vw, 2rem)/1.1 var(--ed-serif, Georgia, serif); letter-spacing: .06em; text-transform: uppercase; color: #1f1c18; }
+.iv-card h2 em { display: block; font-style: italic; text-transform: none; color: #8d7a58; font-size: .7em; letter-spacing: .02em; margin-top: .35rem; }
+.iv-card .sub { font: italic 300 clamp(.8rem, 1.8vw, 1rem) var(--ed-serif, Georgia, serif); color: #6f675b; }
+.iv-card .i-enter { margin-top: .6rem; color: #1f1c18; border-color: #1f1c18; background: transparent; padding: .8rem 2rem; font-size: .6rem; opacity: 0; pointer-events: none; transform: none; }
+.iv-card .i-enter:hover { background: #1f1c18; color: #fffdf9; }
+.iv-front { position: absolute; inset: 0; transform: translateZ(10px); pointer-events: none; transition: opacity .8s, transform 1.1s;
+  background: linear-gradient(150deg, #f6eedd, #e7d9bb); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px rgba(70,50,20,.15)); }
+.iv-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.35), transparent 30%, transparent 70%, rgba(120,90,40,.12)); }
+.iv-flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; transform-origin: 50% 0; transform-style: preserve-3d; transform: translateZ(14px); transition: transform 1.05s cubic-bezier(.5,0,.2,1); }
+.iv-flap .o, .iv-flap .n { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.iv-flap .o { background: linear-gradient(180deg, #f9f2e2, #eadcbe); filter: drop-shadow(0 6px 6px rgba(70,50,20,.25)); }
+.iv-flap .n { transform: rotateX(180deg); background: repeating-linear-gradient(45deg, #ead9b8 0 7px, #e3d0aa 7px 14px); }
+.iv-seal { position: absolute; left: 50%; top: 57%; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%) translateZ(20px); border-radius: 50%; border: 0; padding: 0; cursor: pointer; z-index: 5;
+  background: radial-gradient(circle at 35% 28%, #55493d, #26211c 55%, #0e0c0a); box-shadow: 0 10px 18px rgba(0,0,0,.45), inset 0 0 0 3px rgba(227,207,163,.45), inset 0 0 0 8px rgba(0,0,0,.4);
+  display: grid; place-items: center; color: #e3cfa3; font: italic 300 clamp(1.4rem, 4.4vw, 2.6rem) var(--ed-serif, Georgia, serif); transition: transform .6s cubic-bezier(.5,0,.2,1), opacity .5s; }
+.iv-seal::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(31,28,24,.45); animation: ivPing 2.2s ease-out infinite; }
+@keyframes ivPing { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.iv-crumb { position: absolute; left: 50%; top: 57%; width: 9px; height: 9px; border-radius: 50%; background: #26211c; z-index: 6; pointer-events: none; transform: translateZ(22px); }
+.iv-hint-bottom { position: absolute; left: 0; right: 0; bottom: clamp(2.2rem, 8vh, 4.5rem); text-align: center; z-index: 9; pointer-events: none; transition: opacity .6s; }
+#intro3d.iv .i-hint { display: inline-block; }
+/* sequence states */
+.iv.s-open .iv-seal { transform: translate(-50%, -50%) translateZ(20px) scale(1.5) rotate(20deg); opacity: 0; pointer-events: none; }
+.iv.s-open .iv-hint-bottom { opacity: 0; }
+.iv.s-flap .iv-flap { transform: translateZ(14px) rotateX(180deg); }
+.iv.s-flapback .iv-flap { transform: translateZ(4px) rotateX(180deg); }
+.iv.s-out .iv-card { transform: translateZ(8px) translateY(-64%); }
+.iv.s-grow .iv-back, .iv.s-grow .iv-front, .iv.s-grow .iv-flap { opacity: 0; transform: translateY(16vh); }
+.iv.s-grow .iv-card { transform: translateZ(40px) translateY(0) scale(var(--gs, 1.4)); }
+.iv.s-grow .iv-card .i-enter { opacity: 1; pointer-events: auto; transition: opacity .9s .5s; }
+.iv.s-expand .iv-card { transition: transform 1.3s cubic-bezier(.7,0,.2,1); transform: translateZ(40px) scale(var(--es, 6)); }
+.iv.s-expand .iv-card > * { opacity: 0; transition: opacity .4s; }
+@media (max-width: 760px) { .iv-env { --w: 88vw; margin-top: 4vh; } .iv-card .sub { display: none; } .ct-center { gap: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .iv-float, .iv-seal::before }
+
+.iv.s-expand .iv-card .i-enter { opacity: 0 !important; }
+
+/* never let the browser start a native image drag inside an intro */
+#intro3d img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.ct-center img, .gl-welcome img, .tl-center img, .i-brand img { pointer-events: none; }

@@ -1,0 +1,46 @@
+NAVARRETE EVENTS — HOW THIS FOLDER IS ORGANIZED
+================================================
+
+Open index.html to see the site. (This is your old index_12.html, now the main home page.)
+
+index.html                  Home page (final version, was index_12.html)
+contact/                    Contact page
+experience/                 Experience page
+studio/                     Studio / about page
+journal/                    Journal (blog) pages
+portfolio/                  One page per event + the portfolio list
+
+assets/
+  css/                      All styles
+  js/                       All scripts (events.js = list of events shown on the site)
+  images/
+    brand/                  Logo
+    events/
+      weddings/<event>/     Every photo for one wedding (boda-dm, boda-jc, ...)
+      xv-anos/<event>/      Every photo for one XV (xv-allisson, xv-camila, ...)
+      graduations/<event>/  Every photo for one graduation
+                            Inside each event folder:
+                              hero.jpg        main cover photo of that event
+                              home-thumb.jpg  small photo used in the home page ring
+                              g00, g01 ...    gallery photos
+                              diptych-...     side-by-side photo pairs
+                              before/after    (xv-allisson only) before/after slider
+    general/
+      banners/              Big wide photos used at the top of pages
+      decor/                Table, floral and detail photos
+      gala/                 Gala / reception photos
+      private-events/       Private-event photos
+      weddings/             General wedding photos (not tied to one event)
+    team/                   Photos of Gaby and the team
+  video/                    Videos
+    posters/                Still image shown before each video plays
+
+docs/google-sheets/         Setup notes for the contact-form Google Sheet
+
+_waste-para-revisar/        Things the final site does NOT use. Check it, then delete
+                            what you don't want. See the README inside.
+
+ADDING A NEW EVENT
+  1. Make a folder: assets/images/events/<type>/<event-name>/
+  2. Put hero.jpg, home-thumb.jpg and gallery photos (g00.jpg, g01.jpg...) inside.
+  3. Add the event to assets/js/events.js and create its page in portfolio/.

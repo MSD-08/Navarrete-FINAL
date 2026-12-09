@@ -1,0 +1,15 @@
+NAVARRETE EVENTS — COMO COMPARAR LAS ENTRADAS 3D
+=================================================
+index.html    Tunel 3D: vuelas entre fotos y palabras (rapido).
+index_1.html  Esfera de recuerdos: globo 3D de fotos que giras. Toca una foto o ENTRAR para sumergirte.
+index_2.html  Particulas: miles de luces arman el logo, huyen de tu cursor y explotan al entrar.
+index_3.html  Muro de azulejos: un muro 3D que voltea y cambia de foto con el cursor/dedo; se rompe al entrar.
+index_4.html  Telon de terciopelo: desliza (o toca) y las cortinas se abren con confeti, revelando el sitio en vivo.
+index_5.html  Cristal empanado: pasa el dedo/cursor para limpiar el vidrio y descubrir la celebracion detras.
+index_6.html  Invitacion sellada: toca el sello de cera, el sobre se abre, la tarjeta sube y se abre al sitio.
+
+* Cada entrada se muestra una vez por sesion. Para verla otra vez agrega ?intro (ej. index_5.html?intro)
+  o cierra y abre el navegador.
+* Para quedarte con una: renombrala a index.html.
+* Todas funcionan con mouse y con el dedo, tienen boton "Entrar al sitio" para saltarla y respetan
+  "reducir movimiento" (si el visitante lo tiene activado, no se muestra).
